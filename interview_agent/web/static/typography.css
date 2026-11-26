@@ -1,0 +1,51 @@
+/* Locally hosted fonts; code blocks and KaTeX retain their own font families. */
+@font-face {
+  font-family: "Inter";
+  src: url("/static/fonts/InterVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MiSans";
+  src: url("/static/fonts/MiSans-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MiSans";
+  src: url("/static/fonts/MiSans-Medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MiSans";
+  src: url("/static/fonts/MiSans-Semibold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+:root {
+  font-family: "Inter", "MiSans", "Microsoft YaHei", Arial, sans-serif;
+  font-weight: 400;
+  font-optical-sizing: auto;
+  --body-font-size: 16px;
+}
+html[data-font-size="small"] { --body-font-size: 14px; }
+html[data-font-size="normal"] { --body-font-size: 16px; }
+html[data-font-size="large"] { --body-font-size: 18px; }
+html[data-font-size] .bubble,
+html[data-font-size] .composer textarea.question { font-size: var(--body-font-size); }
+.assistant-bubble { line-height: 1.8; letter-spacing: normal; font-weight: 400; }
+.bubble strong, .bubble b { font-weight: 600; }
+.bubble h1, .bubble h2, .bubble h3 { font-weight: 600; }
+.brand { font-weight: 600; letter-spacing: -.02em; }
+.home-welcome h2 { font-weight: 500; }
+.sidebar .new-chat span, .session-link, .account-trigger #account-name,
+.settings-nav button, .account-menu button { font-size: 14px; }
+.session-link, .session-item.active .session-link { font-weight: 400; }
+.sidebar .new-chat { font-weight: 500; }
+.settings-heading h2, .account-dialog h2 { font-weight: 600; }
+.settings-pages h3, .settings-skill-card h4 { font-weight: 500; }

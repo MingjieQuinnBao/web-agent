@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>调用诊断</title><link rel="stylesheet" href="/static/styles.css"><script type="module" src="/static/js/diagnostics.js"></script></head>
+<body class="diagnostics-page"><main class="diagnostics-shell">
+  <header class="diagnostics-header"><div><a href="/" class="back-link" data-i18n="backToChat">返回对话</a><h1 data-i18n="diagnostics">调用诊断</h1><p class="sub" data-i18n="diagnosticsHint">查看模型调用、材料覆盖、用量与恢复记录。</p></div><div class="head-actions"><button id="refresh-runs" class="secondary" type="button" data-i18n="refresh">刷新</button><select id="diagnostic-language" aria-label="界面语言" data-i18n-aria="language"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en">English</option></select></div></header>
+  <div id="diagnostic-error" class="error" role="alert" hidden></div>
+  <section id="diagnostic-metrics" class="diagnostic-metrics" aria-label="调用统计" data-i18n-aria="runMetrics"></section>
+  <div class="diagnostic-filters"><input id="run-search" placeholder="搜索问题、模型或调用编号" data-i18n-placeholder="runSearch" aria-label="搜索调用" data-i18n-aria="runSearch"><select id="run-status" aria-label="执行状态" data-i18n-aria="runStatus"><option value="all" data-i18n="status.all">全部状态</option><option value="completed" data-i18n="status.completed">完成</option><option value="degraded" data-i18n="status.degraded">已降级</option><option value="error" data-i18n="status.error">失败</option><option value="running" data-i18n="status.running">进行中</option></select><a id="all-runs" href="/diagnostics" data-i18n="allRuns">所有对话</a></div>
+  <div class="diagnostic-layout"><nav id="run-list" class="run-list" aria-label="调用记录" data-i18n-aria="runList"></nav><section id="diagnostic-detail" class="diagnostic-detail"><div class="empty"><b data-i18n="selectRun">选择一条调用记录</b></div></section></div>
+</main></body></html>

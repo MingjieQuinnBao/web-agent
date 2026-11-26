@@ -1,0 +1,38 @@
+[
+  {
+    "file": "MiSans-Regular.woff2",
+    "bytes": 4858624,
+    "sha256": "d704c1a932c0bd7e8a071d276cd81c0ed0c9fecfa26ac234f4bed0559fe1cb2d",
+    "source": "https://hyperos.mi.com/font-download/MiSans.zip"
+  },
+  {
+    "file": "MiSans-Medium.woff2",
+    "bytes": 4942368,
+    "sha256": "44e28ca6c2f0ca79829f192831ef87b5eec7c464f5cfb7a83467f57bb6e58114",
+    "source": "https://hyperos.mi.com/font-download/MiSans.zip"
+  },
+  {
+    "file": "MiSans-Semibold.woff2",
+    "bytes": 5034212,
+    "sha256": "78227c6ec59566785c65ac0b5312328bfa2f879918f3d7403725785615a9a8f6",
+    "source": "https://hyperos.mi.com/font-download/MiSans.zip"
+  },
+  {
+    "file": "InterVariable.woff2",
+    "bytes": 352240,
+    "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+    "source": "https://raw.githubusercontent.com/rsms/inter/master/docs/font-files/InterVariable.woff2"
+  },
+  {
+    "file": "Inter-LICENSE.txt",
+    "bytes": 4380,
+    "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+    "source": "https://raw.githubusercontent.com/rsms/inter/master/LICENSE.txt"
+  },
+  {
+    "file": "MiSans-LICENSE.pdf",
+    "bytes": 79535,
+    "sha256": "4a93a27cd2bd81b3b5ecfd0a853144a876fa26938a93a68443c67d74172fcb86",
+    "source": "https://hyperos.mi.com/font-download/MiSans%E5%AD%97%E4%BD%93%E7%9F%A5%E8%AF%86%E4%BA%A7%E6%9D%83%E8%AE%B8%E5%8F%AF%E5%8D%8F%E8%AE%AE.pdf"
+  }
+]

@@ -1,0 +1,19 @@
+/* Rounded controls and portalled menus, independent of native OS popup styling. */
+.rounded-select { width: min(220px,52%); flex: none; }
+.select-trigger { display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-width:0;min-height:40px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;line-height:20px;text-align:left; }
+.select-value { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.select-trigger svg,.select-option svg { display:block;flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round; }
+.select-trigger[aria-expanded="true"]>svg { transform:rotate(180deg); }
+.select-trigger:disabled { opacity:.5;cursor:default; }
+.model-picker>.model-chevron { display:none; }
+.composer-main .model-picker { max-width:172px; }
+.model-picker .select-trigger { width:auto;max-width:172px;min-height:38px;border:0;border-radius:999px;background:var(--panel);font-size:13px;padding:9px 12px;gap:10px; }
+.select-trigger:hover:not(:disabled) { background:var(--panel); }
+.rounded-select-menu { position:fixed;z-index:160;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:6px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:0 12px 38px #0002;font-family:inherit; }
+.select-option { display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:40px;padding:10px 12px;border:0;border-radius:12px;background:transparent;color:inherit;text-align:left;font:inherit;font-size:13px;line-height:20px; }
+.select-option.highlighted,.select-option:hover:not(:disabled) { background:var(--panel); }
+.select-option[aria-selected="true"] { font-weight:500; }
+.select-option svg { color:var(--accent); }
+.select-option:disabled { opacity:.4;cursor:default; }
+@media(max-width:760px) { .setting-row .rounded-select { width:100%; } }
+@media(max-width:520px) { .setting-row .rounded-select { width:min(170px,55%); }.model-picker .select-trigger { max-width:150px; } }

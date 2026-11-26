@@ -1,0 +1,34 @@
+/* A persistent icon rail expands into the conversation sidebar on desktop. */
+.app { height: 100dvh; padding: 8px 8px 8px 0; gap: 8px; background: var(--panel); }
+.sidebar { margin-left: 8px; padding: 16px 10px 10px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); overflow: visible; }
+.chat { border: 1px solid var(--line); border-radius: 26px; overflow: hidden; }
+.app.sidebar-collapsed { grid-template-columns: 72px minmax(0,1fr); }
+.app.sidebar-collapsed .sidebar { margin-left: 0; padding: 12px 10px; border: 0; border-radius: 0; background: transparent; }
+.sidebar-collapsed .sidebar-top { flex-direction: column; align-items: center; padding: 0; gap: 12px; }
+.sidebar-collapsed .brand, .sidebar-collapsed .side-title, .sidebar-collapsed .session-list, .sidebar-collapsed .sidebar-search { display: none; }
+.sidebar-collapsed #sidebar-hide { order: -1; }
+.sidebar-collapsed .sidebar .icon-button { width: 42px; height: 42px; border-radius: 50%; }
+.sidebar-collapsed #sidebar-hide:hover { background: #e5e8e6; }
+.sidebar-collapsed .sidebar .new-chat { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; align-self: center; border-radius: 50%; }
+.sidebar-collapsed .new-chat span, .sidebar-collapsed #account-name, .sidebar-collapsed .account-chevron { display: none; }
+.sidebar-collapsed .account-area { border-top: 0; padding-top: 0; width: 100%; }
+.sidebar-collapsed .account-trigger { display: grid; place-items: center; width: 42px; height: 42px; margin: 0 auto; padding: 0; border-radius: 50%; }
+.sidebar-collapsed .account-menu { left: calc(100% + 12px); bottom: 0; width: 236px; }
+.sidebar-collapsed .sidebar-show { display: none; }
+.sidebar .account-menu { border-radius: 16px; }
+.sidebar .session-item, .sidebar .new-chat { border-radius: 12px; }
+.tools-menu { border-radius: 22px; }
+.chat-actions-panel, .answer-more-panel { border-radius: 16px; }
+.settings-dialog, .account-dialog, .document-dialog { border-radius: 24px; }
+html[data-theme="dark"] .sidebar { background: var(--surface); }
+html[data-theme="dark"] .sidebar-collapsed .sidebar { background: transparent; }
+html[data-theme="dark"] .sidebar-collapsed #sidebar-hide:hover { background: var(--line); }
+@media(max-width:760px) {
+  .app, .app.sidebar-collapsed { display: block; padding: 0; background: var(--surface); }
+  .chat { height: 100dvh; border: 0; border-radius: 0; }
+  .sidebar, .app.sidebar-collapsed .sidebar { margin: 8px; padding: 16px 10px 10px; width: min(300px,calc(100vw - 32px)); height: calc(100dvh - 16px); border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
+  .app.sidebar-collapsed .sidebar { transform: translateX(-110%); visibility: hidden; pointer-events: none; }
+  .sidebar-collapsed .sidebar-show { display: grid; }
+  .app:not(.sidebar-collapsed) .sidebar-show { display: none; }
+  html[data-theme="dark"] .app.sidebar-collapsed .sidebar { background: var(--surface); }
+}
