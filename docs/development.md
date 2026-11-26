@@ -39,9 +39,9 @@
 | `DEEPSEEK_API_KEY` | DeepSeek API 密钥 |
 | `DEEPSEEK_MODEL` | 默认模型，初始值为 `deepseek-flash` |
 | `DEEPSEEK_URL` | 模型接口地址 |
-| `INTERVIEW_DATA_DIR` | 数据目录，相对路径以项目根目录解析 |
-| `INTERVIEW_PORT` | 本地服务端口，默认 8788 |
-| `INTERVIEW_SYSTEM_PROMPT` | 通用助手的基本交流要求 |
+| `WEB_AGENT_DATA_DIR` | 数据目录，相对路径以项目根目录解析 |
+| `WEB_AGENT_PORT` | 本地服务端口，默认 8788 |
+| `WEB_AGENT_SYSTEM_PROMPT` | 通用助手的基本交流要求 |
 
 ## 文件与上下文
 
@@ -60,7 +60,7 @@
 ## 数据位置与诊断
 
 ```text
-<INTERVIEW_DATA_DIR>/
+<WEB_AGENT_DATA_DIR>/
   sessions.sqlite3             会话、模型选择、回答与推理
   documents/index.sqlite3      文件来源与检索索引
   documents/doc_*.original     原始附件
@@ -229,3 +229,23 @@ API：GET `/api/sessions/{id}/task`；POST `/api/sessions/{id}/stop` 携带 task
 POST `/api/sessions/{id}/edit` 携带 turn_number、run_id、original_question、message 和 options，走现有后台任务管理和流式输出。会话锁内核对目标轮次与原始版本；仅使用目标之前的文本历史重新生成，沿用原附件，不消耗输入框中的待发送文件。成功后替换目标轮次及后续文本历史；原目标与后续轮次保存在新轮次的 previous_answers / following_turns 中，随导出保留。失败或取消不提交改动，恢复任务仍指向原编辑轮次。导入对话没有run_id时通过轮次与原问题校验，同样可以编辑。
 
 新增5项后端回归覆盖历史上下文重建、失败保留与继续、附件和待发送文件隔离、过期编辑校验以及导入消息编辑。浏览器隔离环境验证复制原文、取消还原、历史消息编辑、后续替换与SVG对齐，无控制台错误。
+
+
+中断回答工具栏改用与正常回答一致的SVG图标：复制、重试、继续回答（三角播放图标）；停止按钮也改为方形图标。图标保留本地化title与无障碍名称。15项前端回归通过，浏览器验证了停止、复制、打开更多、继续及再次停止。
+
+
+## 黑白灰视觉主题（2026-11-26）
+
+全站自有样式采用中性色：主题强调色使用 --ink，头像、技能标签、选中项、附件、引用、代码块、设置开关及诊断页均移除绿色。亮暗主题共享 surface / panel / line / ink / muted 色彩角色，开关滑块使用 surface，确保暗色主题开启状态可辨识。播放与停止图标统一为空心线框，播放键沿用1.6px线宽。
+
+15项前端回归通过；扫描自有CSS颜色确认没有非中性色，浏览器复核亮暗模式的工具栏、头像、设置和开关，无控制台错误。
+
+
+侧栏响应式阈值调整为520px：521px及以上收起后保留72px图标栏，520px及以下使用隐藏抽屉。同步shell.css、styles.css和interface.js的侧栏条件；首页高度交给外框布局，避免中等窗口额外溢出。浏览器复核725px窄栏显示及展开收起、390px抽屉入口，15项前端测试通过。
+
+
+## Web Agent更名与设置行布局
+
+分发名及命令为web-agent，模块为web_agent。测试、包资源和启动说明同步更名，新配置使用WEB_AGENT_DATA_DIR / PORT / SYSTEM_PROMPT，兼容读取旧INTERVIEW_键。浏览器偏好兼容旧名称，数据目录保持原样；全局Python及虚拟环境均已重新安装。外层本地目录被打开进程占用，仍暂用原文件夹名称。
+
+设置页使用内容区容器查询，不足380px时标签与下拉框上下排列。移除中等窗口强制下拉框100%宽度的规则。95项Python、15项Node回归通过，浏览器验证725px与390px设置页均无横向溢出。

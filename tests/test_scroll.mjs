@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {scrollFollower} from '../interview_agent/web/static/js/scroll.js';
+import {scrollFollower} from '../web_agent/web/static/js/scroll.js';
 class Scroller extends EventTarget {
   scrollHeight=2000;clientHeight=500;top=1500;
   get scrollTop(){return this.top;}

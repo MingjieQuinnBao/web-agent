@@ -8,10 +8,10 @@ import sqlite3
 import tempfile
 import unittest
 
-from interview_agent.bootstrap import create_application
-from interview_agent.config import Settings
-from interview_agent.domain import Completion, ModelError, UserError
-from interview_agent.web.routes import route
+from web_agent.bootstrap import create_application
+from web_agent.config import Settings
+from web_agent.domain import Completion, ModelError, UserError
+from web_agent.web.routes import route
 
 
 def decision(skill_id="", references=None):

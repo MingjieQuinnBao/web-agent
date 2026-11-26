@@ -1,5 +1,5 @@
 /* Rounded controls and portalled menus, independent of native OS popup styling. */
-.rounded-select { width: min(220px,52%); flex: none; }
+.rounded-select { width: min(220px,52%); min-width: 0; flex: 0 1 220px; }
 .select-trigger { display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-width:0;min-height:40px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;line-height:20px;text-align:left; }
 .select-value { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
 .select-trigger svg,.select-option svg { display:block;flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round; }
@@ -15,5 +15,5 @@
 .select-option[aria-selected="true"] { font-weight:500; }
 .select-option svg { color:var(--accent); }
 .select-option:disabled { opacity:.4;cursor:default; }
-@media(max-width:760px) { .setting-row .rounded-select { width:100%; } }
-@media(max-width:520px) { .setting-row .rounded-select { width:min(170px,55%); }.model-picker .select-trigger { max-width:150px; } }
+
+@media(max-width:520px) { .model-picker .select-trigger { max-width:150px; } }

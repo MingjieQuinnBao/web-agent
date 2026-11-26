@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import {readFile, readdir} from 'node:fs/promises';
 import test from 'node:test';
 
-const root = new URL('../interview_agent/', import.meta.url);
+const root = new URL('../web_agent/', import.meta.url);
 const catalog = JSON.parse(await readFile(new URL('web/static/locales.json', root), 'utf8'));
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async () => ({json: async () => catalog});
-const {translate, applyTranslations, stepKey, sessionTitleKey} = await import('../interview_agent/web/static/js/i18n.js');
+const {translate, applyTranslations, stepKey, sessionTitleKey} = await import('../web_agent/web/static/js/i18n.js');
 globalThis.fetch = originalFetch;
-const {ApiError, request, streamMessage} = await import('../interview_agent/web/static/js/api.js');
+const {ApiError, request, streamMessage} = await import('../web_agent/web/static/js/api.js');
 
 test('all three languages cover the same copy and interpolation fields', () => {
   const keys = Object.keys(catalog['zh-CN']).sort();

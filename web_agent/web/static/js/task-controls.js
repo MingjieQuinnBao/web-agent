@@ -1,6 +1,7 @@
 import {request,streamMessage} from './api.js';
 import {t} from './preferences.js';
 import {stepKey} from './i18n.js';
+import {showError} from './views.js';
 let task=null,sid=null,poller=null,ticker=null,streaming=false;
 const $=s=>document.querySelector(s);
 const running=()=>task&&['running','stopping'].includes(task.state);
@@ -16,6 +17,7 @@ function paint(){
  $('#task-recovery').hidden=!showDraft;$('#task-question').textContent=showDraft?task.question:'';
  $('#task-partial').textContent=showDraft?task.partial||'':'';
  $('#task-continue').hidden=!interrupted||!task.partial;$('#task-retry').hidden=!interrupted;
+ $('#task-actions').hidden=!interrupted;$('#task-copy').hidden=!task.partial;
  $('#task-error').textContent=task.error?t('error.'+task.error,task.error_params):'';
  publish();
 }
@@ -48,6 +50,12 @@ async function stop(){
 }
 export function initTaskControls(){
  $('#task-stop').addEventListener('click',stop);document.addEventListener('task-stop',stop);
- for(const [id,mode] of [['task-continue','continue'],['task-retry','retry']])$('#'+id).addEventListener('click',()=>document.dispatchEvent(new CustomEvent('task-recover',{detail:{task_id:task.id,mode,question:task.question,turn_number:task.turn_number}})));
+ $('#task-copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(task.partial||'');const button=$('#task-copy');button.title=t('copied');button.setAttribute('aria-label',t('copied'));setTimeout(()=>{button.title=t('copy');button.setAttribute('aria-label',t('copy'));},1800);}
+  catch(_){showError({code:'copyFailed'});}
+ });
+ for(const [id,mode] of [['task-continue','continue'],['task-retry','retry']])$('#'+id).addEventListener('click',()=>{
+  document.dispatchEvent(new CustomEvent('task-recover',{detail:{task_id:task.id,mode,question:task.question,turn_number:task.turn_number}}));
+ });
  document.addEventListener('preferences-changed',paint);
 }

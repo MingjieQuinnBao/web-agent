@@ -7,10 +7,10 @@ import sqlite3
 import tempfile
 import unittest
 
-from interview_agent.bootstrap import create_application
-from interview_agent.config import Settings
-from interview_agent.domain import UserError
-from interview_agent.web.routes import route
+from web_agent.bootstrap import create_application
+from web_agent.config import Settings
+from web_agent.domain import UserError
+from web_agent.web.routes import route
 from test_capabilities import ScriptedModel
 
 

@@ -1,9 +1,9 @@
 import unittest, tempfile
 from pathlib import Path
-from interview_agent.bootstrap import create_application
-from interview_agent.config import Settings
-from interview_agent.infrastructure.accounts import Accounts
-from interview_agent.domain import UserError
+from web_agent.bootstrap import create_application
+from web_agent.config import Settings
+from web_agent.infrastructure.accounts import Accounts
+from web_agent.domain import UserError
 class AccountTests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
@@ -56,13 +56,13 @@ class AccountTests(unittest.TestCase):
   self.assertEqual(memory.get()['profile']['name'],'alice')
   memory.save({'profile':{'name':'new'}})
   self.assertEqual(len(memory.get()['memories']),1)
-  from interview_agent.infrastructure.accounts import MemoryStore
+  from web_agent.infrastructure.accounts import MemoryStore
   self.assertTrue(MemoryStore(memory.path).enabled())
  def test_legacy_skill_memories_are_shared(self):
   a,_=self.login('alice');app,_=self.accounts.application(a);memory=app.chat.memory
   with memory.db() as db, db:
    db.execute("INSERT INTO memories VALUES('legacy','本科生','interview-coach',1,'session:1')")
-  from interview_agent.infrastructure.accounts import MemoryStore
+  from web_agent.infrastructure.accounts import MemoryStore
   migrated=MemoryStore(memory.path)
   self.assertIn('本科生',migrated.context())
   self.assertNotIn('scope',migrated.get()['memories'][0])

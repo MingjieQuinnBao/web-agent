@@ -1,14 +1,14 @@
 // Adapted from settings.js: presentation preferences and accessible modal only.
 import {applyTranslations, supportedLanguages, translate} from './i18n.js';
 
-const STORAGE_KEY = 'interview-agent-preferences-v1';
+const STORAGE_KEY = 'web-agent-preferences-v1';
 const defaults = {language: 'zh-CN', theme: 'system', fontSize: 'normal', sendMode: 'enter',
   streamSpeed: 'normal', autoScroll: true, showSteps: false, showReasoning: false, reduceMotion: false};
 const enums = {language: supportedLanguages, theme: ['system', 'light', 'dark'],
   fontSize: ['small', 'normal', 'large'], sendMode: ['enter', 'ctrl-enter'], streamSpeed: ['slow', 'normal', 'instant']};
 let preferences = {...defaults};
 try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('interview-agent-preferences-v1') || '{}');
   for (const key of Object.keys(defaults)) {
     if (enums[key] ? enums[key].includes(saved[key]) : typeof saved[key] === 'boolean') preferences[key] = saved[key];
   }

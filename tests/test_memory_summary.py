@@ -2,11 +2,11 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from interview_agent.infrastructure.accounts import MemoryStore
-from interview_agent.application.memory import summarize, edit_summary
-from interview_agent.domain import Completion, GenerationOptions, UserError
-from interview_agent.bootstrap import create_application
-from interview_agent.config import Settings
+from web_agent.infrastructure.accounts import MemoryStore
+from web_agent.application.memory import summarize, edit_summary
+from web_agent.domain import Completion, GenerationOptions, UserError
+from web_agent.bootstrap import create_application
+from web_agent.config import Settings
 
 class Runner:
  def __init__(self): self.calls=0
@@ -58,7 +58,7 @@ class MemoryTests(unittest.TestCase):
   self.assertEqual(sum(kind=='memory_updated' for kind,_ in events),1)
 
  def test_invalid_summary_does_not_poison_cache(self):
-  from interview_agent.domain import ModelError
+  from web_agent.domain import ModelError
   self.memory.remember(['用户21岁'],'s:1')
   class Invalid:
    def generate(self,*args,**kwargs):return Completion('{"summary":""}','fake')
@@ -69,7 +69,7 @@ class MemoryTests(unittest.TestCase):
   self.memory.remember(['用户21岁'],'s:1');first=summarize(self.memory,self.runner,self.options)
   class Invalid:
    def generate(self,*args,**kwargs):return Completion('{"memories":[]}','fake')
-  from interview_agent.domain import ModelError
+  from web_agent.domain import ModelError
   with self.assertRaises(ModelError):edit_summary(self.memory,'用户22岁',first['revision'],Invalid(),self.options)
   self.assertIn('21岁',self.memory.context())
   self.assertEqual(summarize(self.memory,self.runner,self.options),first)

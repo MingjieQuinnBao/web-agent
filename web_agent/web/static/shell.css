@@ -8,7 +8,7 @@
 .sidebar-collapsed .brand, .sidebar-collapsed .side-title, .sidebar-collapsed .session-list, .sidebar-collapsed .sidebar-search { display: none; }
 .sidebar-collapsed #sidebar-hide { order: -1; }
 .sidebar-collapsed .sidebar .icon-button { width: 42px; height: 42px; border-radius: 50%; }
-.sidebar-collapsed #sidebar-hide:hover { background: #e5e8e6; }
+.sidebar-collapsed #sidebar-hide:hover { background: #e7e7e7; }
 .sidebar-collapsed .sidebar .new-chat { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; align-self: center; border-radius: 50%; }
 .sidebar-collapsed .new-chat span, .sidebar-collapsed #account-name, .sidebar-collapsed .account-chevron { display: none; }
 .sidebar-collapsed .account-area { border-top: 0; padding-top: 0; width: 100%; }
@@ -23,7 +23,7 @@
 html[data-theme="dark"] .sidebar { background: var(--surface); }
 html[data-theme="dark"] .sidebar-collapsed .sidebar { background: transparent; }
 html[data-theme="dark"] .sidebar-collapsed #sidebar-hide:hover { background: var(--line); }
-@media(max-width:760px) {
+@media(max-width:520px) {
   .app, .app.sidebar-collapsed { display: block; padding: 0; background: var(--surface); }
   .chat { height: 100dvh; border: 0; border-radius: 0; }
   .sidebar, .app.sidebar-collapsed .sidebar { margin: 8px; padding: 16px 10px 10px; width: min(300px,calc(100vw - 32px)); height: calc(100dvh - 16px); border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }

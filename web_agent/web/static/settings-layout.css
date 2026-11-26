@@ -5,7 +5,7 @@
 .sidebar .new-chat svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .side-title { margin-top: 12px; font-weight: 500; }
 .session-list { flex: 1; }
-.session-item.active { background: #eceeed; }
+.session-item.active { background: #eeeeee; }
 .session-item.active .session-link { font-weight: 400; }
 .account-area { margin-top: auto; flex: none; padding-top: 10px; border-top-color: var(--line); }
 .account-menu { padding: 6px; width: 100%; border-color: var(--line); background: var(--surface); }
@@ -19,13 +19,14 @@
 .settings-heading .settings-close, .account-dialog header button { display: grid; place-items: center; width: 32px; height: 32px; flex: none; padding: 0; border: 0; border-radius: 8px; color: var(--muted); background: transparent; }
 .settings-close svg, .account-dialog header button svg { display: block; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .settings-close:hover, .account-dialog header button:hover { background: var(--panel); }
-.settings-pages { padding: 24px; }
+.settings-pages { padding: 24px; min-width: 0; container-type: inline-size; }
 .settings-pages h3 { font-size: 18px; font-weight: 600; margin: 0 0 20px; }
 .settings-nav { padding: 16px 10px; background: var(--panel); border-color: var(--line); }
 .settings-nav button { font-size: 14px; font-weight: 400; border-radius: 9px; }
 .settings-nav button[aria-selected="true"] { font-weight: 500; }
 .setting-row { padding: 16px 0; min-height: 68px; border-color: var(--line); }
 .setting-row label, .account-dialog label { font-size: 14px; font-weight: 400; }
+.setting-row>label { flex: 1; min-width: 0; }
 .account-dialog label { margin: 0 0 18px; }
 .account-dialog input:not([type="checkbox"]), .account-dialog textarea, .setting-row select { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 14px; padding: 10px 12px; }
 .account-dialog input:not([type="checkbox"]), .account-dialog textarea { margin-top: 8px; }
@@ -48,7 +49,7 @@
 .settings-skill-card .tool-icon { color: var(--accent); }
 .builtin-skill-badge { margin-left: auto; font-size: 11px; color: var(--muted); background: var(--panel); border-radius: 8px; padding: 2px 7px; }
 .settings-skill-card p { font-size: 13px; color: var(--muted); line-height: 1.75; margin: 12px 0 0; }
-html[data-theme="dark"] .session-item.active { background: #303335; }
+html[data-theme="dark"] .session-item.active { background: #333333; }
 @media(max-width:760px) {
   .settings-dialog { height: min(660px,calc(100dvh - 32px)); }
   .settings-pages { padding: 20px; }
@@ -77,4 +78,10 @@ html[data-theme="dark"] .account-dialog header button:hover { background: var(--
 .confirm-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; }
 .confirm-dialog button { min-height: 38px; padding: 8px 18px; border: 0; border-radius: 999px; background: var(--panel); color: var(--ink); font-size: 14px; }
 .confirm-dialog button:hover { filter: brightness(.95); }
-.confirm-dialog .confirm-delete { background: #c84343; color: #fff; }
+.confirm-dialog .confirm-delete { background: #5f5f5f; color: #fff; }
+
+/* Respond to the actual settings column, including narrow desktop windows. */
+@container (max-width:380px) {
+ .setting-row:has(.rounded-select) { flex-direction:column; align-items:stretch; gap:10px; }
+ .setting-row .rounded-select { width:100%; max-width:100%; flex:none; }
+}

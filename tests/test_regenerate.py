@@ -1,9 +1,9 @@
 import tempfile
 import unittest
 from pathlib import Path
-from interview_agent.bootstrap import create_application
-from interview_agent.config import Settings
-from interview_agent.domain import Completion, ModelError, UserError
+from web_agent.bootstrap import create_application
+from web_agent.config import Settings
+from web_agent.domain import Completion, ModelError, UserError
 
 class Model:
  name='fake'

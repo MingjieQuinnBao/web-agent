@@ -1,10 +1,10 @@
 import base64,io,tempfile,unittest,zipfile,json
 from pathlib import Path
-from interview_agent.bootstrap import create_application
-from interview_agent.config import Settings
-from interview_agent.infrastructure.accounts import Accounts
-from interview_agent.domain import UserError,Completion
-from interview_agent.web.routes import route
+from web_agent.bootstrap import create_application
+from web_agent.config import Settings
+from web_agent.infrastructure.accounts import Accounts
+from web_agent.domain import UserError,Completion
+from web_agent.web.routes import route
 class CustomSkillsTests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)

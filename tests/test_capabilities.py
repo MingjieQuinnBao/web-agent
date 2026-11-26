@@ -5,11 +5,11 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from interview_agent.bootstrap import create_application
-from interview_agent.config import Settings
-from interview_agent.domain import Completion, GenerationOptions, ModelError, UserError
-from interview_agent.infrastructure.models import DeepSeekModel
-from interview_agent.application.materials import segments
+from web_agent.bootstrap import create_application
+from web_agent.config import Settings
+from web_agent.domain import Completion, GenerationOptions, ModelError, UserError
+from web_agent.infrastructure.models import DeepSeekModel
+from web_agent.application.materials import segments
 import test_foundation as foundation
 
 
@@ -63,7 +63,7 @@ class CapabilityTests(unittest.TestCase):
             self.app.chat.send(self.sid, "Invalid", {"model": "unknown"})
 
     def test_model_change_is_saved_without_sending_a_message(self):
-        from interview_agent.web.routes import route
+        from web_agent.web.routes import route
         self.app.models.clients['deepseek-v4-pro'] = ScriptedModel('deepseek-v4-pro')
         response = route(self.app, 'PATCH', f'/api/sessions/{self.sid}', {'model':'deepseek-v4-pro'})
         self.assertEqual(response.body['options']['model'], 'deepseek-v4-pro')
@@ -72,7 +72,7 @@ class CapabilityTests(unittest.TestCase):
         self.assertEqual(self.model.calls, [])
 
     def test_new_conversation_defaults_to_flash_independently(self):
-        from interview_agent.web.routes import route
+        from web_agent.web.routes import route
         self.app.models.clients['deepseek-v4-pro'] = ScriptedModel('deepseek-v4-pro')
         self.app.models.default = 'deepseek-v4-pro'
         self.app.sessions.select_model(self.sid, 'deepseek-v4-pro')
@@ -81,7 +81,7 @@ class CapabilityTests(unittest.TestCase):
         self.assertEqual(self.app.sessions.get(self.sid)['options']['model'], 'deepseek-v4-pro')
 
     def test_model_patch_validates_before_saving(self):
-        from interview_agent.web.routes import route
+        from web_agent.web.routes import route
         previous = self.app.sessions.get(self.sid)['options']
         for model in ['auto', 'unknown', None]:
             with self.assertRaises(UserError):

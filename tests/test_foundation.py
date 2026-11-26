@@ -12,14 +12,14 @@ from unittest.mock import patch
 import urllib.error
 import urllib.request
 
-from interview_agent.application.context import build_messages
-from interview_agent.bootstrap import create_application
-from interview_agent.config import Settings
-from interview_agent.domain import Completion, ConflictError, GenerationOptions, ModelError
-from interview_agent.infrastructure.documents import extract_text
-from interview_agent.infrastructure.models import DeepSeekModel
-from interview_agent.web.markdown import render_markdown
-from interview_agent.web.server import create_server
+from web_agent.application.context import build_messages
+from web_agent.bootstrap import create_application
+from web_agent.config import Settings
+from web_agent.domain import Completion, ConflictError, GenerationOptions, ModelError
+from web_agent.infrastructure.documents import extract_text
+from web_agent.infrastructure.models import DeepSeekModel
+from web_agent.web.markdown import render_markdown
+from web_agent.web.server import create_server
 
 
 class RecordingModel:
@@ -187,7 +187,7 @@ class FoundationTests(unittest.TestCase):
         self.assertIn(r"<code>\(x_i\)</code>", rendered)
 
     def test_configuration_is_project_local_and_environment_wins(self):
-        (self.root / ".env").write_text("DEEPSEEK_API_KEY=local-key\nDEEPSEEK_MODEL=custom\nINTERVIEW_DATA_DIR=storage", encoding="utf-8")
+        (self.root / ".env").write_text("DEEPSEEK_API_KEY=local-key\nDEEPSEEK_MODEL=custom\nWEB_AGENT_DATA_DIR=storage", encoding="utf-8")
         with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "env-key"}, clear=True):
             settings = Settings.load(self.root)
         self.assertEqual(settings.api_key, "env-key")

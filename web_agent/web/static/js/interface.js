@@ -35,7 +35,7 @@ export function initInterface(onError) {
     $('#account-trigger').setAttribute('aria-expanded', 'false');
     $('#app').classList.toggle('sidebar-collapsed', collapsed);
     updateSidebarLabel();
-    if (collapsed && matchMedia('(max-width: 760px)').matches) $('#sidebar-show').focus();
+    if (collapsed && matchMedia('(max-width: 520px)').matches) $('#sidebar-show').focus();
   }
   // Each page entry starts with the compact rail (hidden drawer on mobile).
   setSidebar(true);

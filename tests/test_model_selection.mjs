@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {resolveModelId} from '../interview_agent/web/static/js/model-selection.js';
+import {resolveModelId} from '../web_agent/web/static/js/model-selection.js';
 const models=['deepseek-flash','deepseek-v4-pro'];
 test('new and legacy default selections resolve to concrete Flash',()=>{
  for(const old of [undefined,'','auto'])assert.equal(resolveModelId(old,models),'deepseek-flash');

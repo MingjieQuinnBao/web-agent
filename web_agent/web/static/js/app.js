@@ -15,9 +15,9 @@ import {controlledStream,refreshTask,initTaskControls} from './task-controls.js'
 
 const state = {session: null, sessions: [], skills: [], busy: false, meta: null};
 const $ = selector => document.querySelector(selector);
-const LAST_SESSION = 'interview-agent-last-session';
+const LAST_SESSION = 'web-agent-last-session';
 const storage = {
-  get() { try { return localStorage.getItem(LAST_SESSION); } catch (_) { return null; } },
+  get() { try { return localStorage.getItem(LAST_SESSION) || localStorage.getItem('interview-agent-last-session'); } catch (_) { return null; } },
   set(value) { try { localStorage.setItem(LAST_SESSION, value); } catch (_) {} },
 };
 

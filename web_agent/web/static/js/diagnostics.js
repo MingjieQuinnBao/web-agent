@@ -114,8 +114,8 @@ async function refresh() {
 applyPreferences(); document.title = t('diagnostics');
 $('#diagnostic-language').value = getPreferences().language;
 $('#diagnostic-language').addEventListener('change', () => {
-  let saved = {}; try { saved = JSON.parse(localStorage.getItem('interview-agent-preferences-v1') || '{}'); } catch (_) {}
-  localStorage.setItem('interview-agent-preferences-v1', JSON.stringify({...saved, language: $('#diagnostic-language').value}));
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem('web-agent-preferences-v1') || localStorage.getItem('interview-agent-preferences-v1') || '{}'); } catch (_) {}
+  localStorage.setItem('web-agent-preferences-v1', JSON.stringify({...saved, language: $('#diagnostic-language').value}));
   location.reload();
 });
 $('#refresh-runs').addEventListener('click', () => refresh().catch(reportError));

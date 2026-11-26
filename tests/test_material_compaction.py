@@ -1,8 +1,8 @@
 import json, unittest
-from interview_agent.application.materials import MaterialsService
-from interview_agent.application.models import ModelCatalog
-from interview_agent.application.generation import GenerationRunner
-from interview_agent.domain import Completion, GenerationOptions, UserError
+from web_agent.application.materials import MaterialsService
+from web_agent.application.models import ModelCatalog
+from web_agent.application.generation import GenerationRunner
+from web_agent.domain import Completion, GenerationOptions, UserError
 
 class Model:
  name='test'

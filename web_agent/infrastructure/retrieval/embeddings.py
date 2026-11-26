@@ -82,7 +82,7 @@ class FastEmbedEncoder:
         try:
             from fastembed import TextEmbedding
         except ImportError as exc:
-            raise RuntimeError("install interview-agent[neural-retrieval] for FastEmbed") from exc
+            raise RuntimeError("install web-agent[neural-retrieval] for FastEmbed") from exc
         known = {item["model"]: item for item in TextEmbedding.list_supported_models()}
         if model_name not in known:
             raise ValueError(f"unsupported FastEmbed model: {model_name}")

@@ -1,9 +1,9 @@
 import json,tempfile,threading,time,unittest,socket
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-from interview_agent.bootstrap import create_application
-from interview_agent.config import Settings
-from interview_agent.domain import Completion,ModelError,ConflictError
+from web_agent.bootstrap import create_application
+from web_agent.config import Settings
+from web_agent.domain import Completion,ModelError,ConflictError
 
 class PausingModel:
  name='deepseek-flash'
@@ -48,7 +48,7 @@ class TaskTests(unittest.TestCase):
   try:self.assertTrue(read.wait(1),'refresh must not wait for generation to finish')
   finally:self.app.chat.tasks.stop(self.sid,'a'*32);thread.join(2);reader.join(2)
  def test_interrupted_checkpoint_recovers_after_restart(self):
-  from interview_agent.application.tasks import TaskManager
+  from web_agent.application.tasks import TaskManager
   manager=self.app.chat.tasks
   manager.persist({'id':'b'*32,'session_id':self.sid,'state':'running','started_at':'2026-11-26T00:00:00+00:00','seconds':1,'partial':'前文','request':{'message':'问题'},'phase':'generateResponse'})
   recovered=TaskManager(manager.root,self.app.chat).get(self.sid)
@@ -66,7 +66,7 @@ class TaskTests(unittest.TestCase):
    def log_message(self,*args):pass
   server=ThreadingHTTPServer(('127.0.0.1',0),Handler);server.daemon_threads=True
   threading.Thread(target=server.serve_forever,daemon=True).start();self.addCleanup(server.server_close);self.addCleanup(server.shutdown)
-  from interview_agent.infrastructure.models import DeepSeekModel
+  from web_agent.infrastructure.models import DeepSeekModel
   model=DeepSeekModel(Settings(Path(self.tmp.name),api_key='test',api_url=f'http://127.0.0.1:{server.server_port}/chat',timeout=10))
   self.app.models.clients[model.name]=model;self.app.models.default=model.name
   result={};thread=threading.Thread(target=lambda:result.update(self.app.chat.tasks.run(self.sid,{'message':'test','request_id':'c'*32},'messages',lambda *a,**k:None)));thread.start()

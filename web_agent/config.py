@@ -33,11 +33,11 @@ class Settings:
                     values[key.strip()] = value.strip().strip("\"'")
         def get(key, default=""):
             return os.environ.get(key, values.get(key, default)).strip()
-        data_dir = Path(get("INTERVIEW_DATA_DIR", "data"))
+        data_dir = Path(get("WEB_AGENT_DATA_DIR", get("INTERVIEW_DATA_DIR", "data")))
         if not data_dir.is_absolute():
             data_dir = project_root / data_dir
         return cls(data_dir=data_dir.resolve(), api_key=get("DEEPSEEK_API_KEY"),
                    model=get("DEEPSEEK_MODEL", "deepseek-flash"),
                    api_url=get("DEEPSEEK_URL", "https://api.deepseek.com/chat/completions"),
-                   system_prompt=get("INTERVIEW_SYSTEM_PROMPT", DEFAULT_PROMPT),
-                   port=int(get("INTERVIEW_PORT", "8788")))
+                   system_prompt=get("WEB_AGENT_SYSTEM_PROMPT", get("INTERVIEW_SYSTEM_PROMPT", DEFAULT_PROMPT)),
+                   port=int(get("WEB_AGENT_PORT", get("INTERVIEW_PORT", "8788"))))
