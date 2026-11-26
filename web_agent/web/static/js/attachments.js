@@ -8,6 +8,10 @@ export function attachmentCard(document, remove = null) {
   const open = window.document.createElement('button'); open.type = 'button';
   open.className = 'attachment-open'; open.dataset.documentId = document.id;
   const glyph = window.document.createElement('span'); glyph.className = 'attachment-icon'; glyph.innerHTML = icon;
+  if(document.metadata?.kind==='image'){
+    card.classList.add('image-attachment');
+    const image=window.document.createElement('img');image.src=document.metadata.thumbnail;image.alt=document.name;glyph.replaceChildren(image);
+  }
   const copy = window.document.createElement('span'); copy.className = 'attachment-copy';
   const name = window.document.createElement('strong'); name.textContent = document.name; name.title = document.name;
   const format = window.document.createElement('small');

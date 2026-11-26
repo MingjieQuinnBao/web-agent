@@ -14,6 +14,8 @@ from ..domain import Completion, GenerationOptions, ModelError
 
 
 class DeepSeekModel:
+    @property
+    def supports_images(self):return self.name=='deepseek-flash'
     def __init__(self, settings: Settings, opener=urllib.request.urlopen):
         self.settings = settings
         self.name = settings.model

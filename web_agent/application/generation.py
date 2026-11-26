@@ -22,6 +22,12 @@ class GenerationRunner:
         if token:token.check()
         primary = self.catalog.select(options.model)
         clients = [primary, *self.catalog.alternatives(primary)]
+        images=any(isinstance(m['content'],list) and any(p.get('type')=='image_url' for p in m['content']) for m in messages)
+        if images:
+            from ..domain import UserError
+            clients=[client for client in clients if getattr(client,'supports_images',False)]
+            if not clients:raise UserError('imageModelUnsupported')
+            if clients[0] is not primary:self.emit('status',code='modelFailover',params={'model':clients[0].name})
         last_error = None
         for client_index, client in enumerate(clients):
             if client_index:

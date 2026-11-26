@@ -93,7 +93,7 @@
     "error.invalidDocumentSize": "文件必須非空且不超過 20 MB。",
     "error.invalidPDF": "PDF 無法解析，請確認檔案包含可提取的文字。",
     "error.pdfNeedsOCR": "PDF 沒有可提取的文字，請先進行 OCR。",
-    "error.unsupportedDocument": "支援 PDF、Markdown 與 TXT 檔案。",
+    "error.unsupportedDocument": "支持 PDF、Markdown、TXT、PNG、JPEG 和 WebP。",
     "error.emptyDocument": "文件需要包含正文。",
     "error.unsupportedEncoding": "請使用 UTF-8 或 GB18030 文字編碼。",
     "error.incompatibleStorage": "對話資料庫版本不相容。",
@@ -113,7 +113,7 @@
     "settingsAppearance": "外觀",
     "settingsResponses": "回答",
     "addToChat": "新增到對話",
-    "documentFormats": "PDF、Markdown 或文字",
+    "documentFormats": "PDF、Markdown、文本或图片",
     "searchTitles": "搜尋對話標題",
     "fullReadingHint": "附件按全文讀取，長材料自動分段並儲存閱讀筆記。",
     "thinkingParametersHint": "模型思考已啟用，取樣參數依所選模型的介面規則生效。",
@@ -303,7 +303,11 @@
     "editMessage": "编辑消息",
     "saveAndSend": "发送",
     "editMessageHint": "发送后会从这里重新回答，并替换后续对话。",
-    "error.messageChanged": "这条消息已发生变化，请刷新后再试。"
+    "error.messageChanged": "这条消息已发生变化，请刷新后再试。",
+    "uploadProgress": "正在上传 {number}/{total}：{name}",
+    "uploadFailed": "上传失败：{name}",
+    "error.invalidImage": "图片无效或像素过大，请使用 PNG、JPEG 或 WebP。",
+    "error.imageModelUnsupported": "当前没有可用的图片模型，请配置 DeepSeek Flash。"
   },
   "zh-CN": {
     "brand": "通用智能助手",
@@ -399,7 +403,7 @@
     "error.invalidDocumentSize": "文件必须非空且不超过 20 MB。",
     "error.invalidPDF": "PDF 无法解析，请确认文件包含可提取的文字。",
     "error.pdfNeedsOCR": "PDF 没有可提取的文字，请先进行 OCR。",
-    "error.unsupportedDocument": "支持 PDF、Markdown 和 TXT 文件。",
+    "error.unsupportedDocument": "支持 PDF、Markdown、TXT、PNG、JPEG 和 WebP。",
     "error.emptyDocument": "文件需要包含正文。",
     "error.unsupportedEncoding": "请使用 UTF-8 或 GB18030 文字编码。",
     "error.incompatibleStorage": "会话数据库版本不兼容。",
@@ -419,7 +423,7 @@
     "settingsAppearance": "外观",
     "settingsResponses": "回答",
     "addToChat": "添加到对话",
-    "documentFormats": "PDF、Markdown 或文本",
+    "documentFormats": "PDF、Markdown、文本或图片",
     "searchTitles": "搜索会话标题",
     "fullReadingHint": "附件按全文读取，长材料自动分段并保存阅读笔记。",
     "thinkingParametersHint": "模型思考已启用，取样参数按所选模型的接口规则生效。",
@@ -609,7 +613,11 @@
     "editMessage": "编辑消息",
     "saveAndSend": "发送",
     "editMessageHint": "发送后会从这里重新回答，并替换后续对话。",
-    "error.messageChanged": "这条消息已发生变化，请刷新后再试。"
+    "error.messageChanged": "这条消息已发生变化，请刷新后再试。",
+    "uploadProgress": "正在上传 {number}/{total}：{name}",
+    "uploadFailed": "上传失败：{name}",
+    "error.invalidImage": "图片无效或像素过大，请使用 PNG、JPEG 或 WebP。",
+    "error.imageModelUnsupported": "当前没有可用的图片模型，请配置 DeepSeek Flash。"
   },
   "en": {
     "brand": "AI Assistant",
@@ -705,7 +713,7 @@
     "error.invalidDocumentSize": "Documents must be nonempty and at most 20 MB.",
     "error.invalidPDF": "The PDF could not be read. Check that it contains extractable text.",
     "error.pdfNeedsOCR": "The PDF has no extractable text. Run OCR first.",
-    "error.unsupportedDocument": "Supported formats are PDF, Markdown, and TXT.",
+    "error.unsupportedDocument": "Supported: PDF, Markdown, TXT, PNG, JPEG and WebP.",
     "error.emptyDocument": "The document must contain body text.",
     "error.unsupportedEncoding": "Use UTF-8 or GB18030 text encoding.",
     "error.incompatibleStorage": "The chat database version is incompatible.",
@@ -725,7 +733,7 @@
     "settingsAppearance": "Appearance",
     "settingsResponses": "Responses",
     "addToChat": "Add to conversation",
-    "documentFormats": "PDF, Markdown, or text",
+    "documentFormats": "PDF, Markdown, text or images",
     "searchTitles": "Search chat titles",
     "fullReadingHint": "Attachments are read in full. Long documents use cached reading notes.",
     "thinkingParametersHint": "Model thinking is enabled. Sampling settings follow the selected model’s API rules.",
@@ -915,6 +923,10 @@
     "editMessage": "Edit message",
     "saveAndSend": "Send",
     "editMessageHint": "Editing this message will replace the conversation from this point onward.",
-    "error.messageChanged": "This message has changed. Refresh and try again."
+    "error.messageChanged": "This message has changed. Refresh and try again.",
+    "uploadProgress": "Uploading {number}/{total}: {name}",
+    "uploadFailed": "Upload failed: {name}",
+    "error.invalidImage": "This image is invalid or too large to process. Use PNG, JPEG or WebP.",
+    "error.imageModelUnsupported": "No configured model can process images. Configure DeepSeek Flash."
   }
 }

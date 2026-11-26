@@ -85,7 +85,7 @@ export function initInterface(onError) {
   $('#chat-content').addEventListener('scroll',()=>document.querySelectorAll('.answer-more[open]').forEach(menu=>menu.open=false),{passive:true});
   document.addEventListener('session-list-rendering', closeMenu);
   let previousFocus = null;
-  const closeDocument = () => { $('#document-overlay').hidden = true; previousFocus?.focus(); };
+  const closeDocument = () => { $('#document-overlay').hidden = true; $('#document-image').removeAttribute('src');previousFocus?.focus(); };
   $('#document-close').addEventListener('click', closeDocument);
   $('#document-overlay').addEventListener('click', event => { if (event.target === $('#document-overlay')) closeDocument(); });
   document.addEventListener('keydown', event => {
@@ -100,7 +100,7 @@ export function initInterface(onError) {
       const source = await request(`/api/documents/${button.dataset.documentId}`);
       previousFocus = button;
       $('#document-heading').textContent = source.name;
-      $('#document-body').textContent = source.text;
+      $('#document-body').hidden=!!source.image_url;$('#document-image').hidden=!source.image_url;$('#document-image').alt=source.name;if(source.image_url)$('#document-image').src=source.image_url;$('#document-body').textContent = source.text||'';
       $('#document-overlay').hidden = false;
       $('#document-close').focus();
     } catch (error) { onError(error); }

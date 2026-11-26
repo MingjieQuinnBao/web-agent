@@ -218,17 +218,35 @@ $('#import-file').addEventListener('change', event => action(async () => {
     setFileName('#import-file-name');
   }
 }));
-$('#document-file').addEventListener('change', event => action(async () => {
-  const files = [...event.target.files];
-  if (!files.length) return;
-  try {
-    for (const file of files) {
-      if (file.size > 20 * 1024 * 1024) throw new ApiError('invalidDocumentSize');
-      await addDocument(file.name, await encodeFile(file));
+const uploadNotice=document.createElement('div');uploadNotice.className='upload-notice';uploadNotice.hidden=true;uploadNotice.setAttribute('role','status');$('.composer-wrap').prepend(uploadNotice);
+let failedUploads=[];
+function uploadFiles(files){return action(async()=>{
+  if(!files.length)return;
+  uploadNotice.hidden=false;failedUploads=[];
+  for(let index=0;index<files.length;index++){
+    const file=files[index];uploadNotice.textContent=t('uploadProgress',{number:index+1,total:files.length,name:file.name});
+    try{
+      if(file.size>20*1024*1024)throw new ApiError('invalidDocumentSize');
+      await addDocument(file.name,await encodeFile(file));
+    }catch(error){
+      failedUploads=files.slice(index);uploadNotice.textContent=t('uploadFailed',{name:file.name});
+      const retry=document.createElement('button');retry.type='button';retry.textContent=t('task.retry');retry.addEventListener('click',()=>uploadFiles(failedUploads));uploadNotice.append(retry);throw error;
     }
-    $('#question').focus();
-  } finally { event.target.value = ''; }
-}));
+  }
+  uploadNotice.hidden=true;$('#question').focus();
+});}
+$('#document-file').addEventListener('change',event=>{const files=[...event.target.files];event.target.value='';uploadFiles(files);});
+$('#question').addEventListener('paste',event=>{
+ const images=[...(event.clipboardData?.files||[])].filter(file=>file.type.startsWith('image/'));
+ if(!images.length)return;event.preventDefault();
+ if(state.busy||state.taskRunning)return;
+ uploadFiles(images.map(file=>/\.(png|jpe?g|webp)$/i.test(file.name)?file:new File([file],`image-${Date.now()}.${file.type==='image/jpeg'?'jpg':file.type==='image/webp'?'webp':'png'}`,{type:file.type})));
+});
+let dragDepth=0;
+$('#composer').addEventListener('dragenter',event=>{if(!event.dataTransfer?.types.includes('Files'))return;event.preventDefault();dragDepth++;$('#composer').classList.add('is-dragging');});
+$('#composer').addEventListener('dragover',event=>{if(event.dataTransfer?.types.includes('Files'))event.preventDefault();});
+$('#composer').addEventListener('dragleave',()=>{if(--dragDepth<=0){dragDepth=0;$('#composer').classList.remove('is-dragging');}});
+$('#composer').addEventListener('drop',event=>{event.preventDefault();dragDepth=0;$('#composer').classList.remove('is-dragging');if(!state.busy&&!state.taskRunning)uploadFiles([...event.dataTransfer.files]);});
 $('#question').addEventListener('keydown', event => {
   if(state.taskRunning)return;
   if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;

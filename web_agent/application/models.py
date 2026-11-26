@@ -19,4 +19,4 @@ class ModelCatalog:
         return [flash] if flash is not None and flash is not selected else []
 
     def choices(self) -> list[dict]:
-        return [{"id": name, "label": name} for name in self.clients]
+        return [{"id": name, "label": name, 'supports_images':bool(getattr(client,'supports_images',False))} for name,client in self.clients.items()]

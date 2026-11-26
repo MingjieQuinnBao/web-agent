@@ -22,7 +22,8 @@ class FileRuns:
         self._validate(record["id"])
         target = self.root / f'{record["id"]}.json'
         temporary = self.root / f".{uuid4().hex}.tmp"
-        temporary.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
+        from .media import diagnostic_data
+        temporary.write_text(json.dumps(diagnostic_data(record), ensure_ascii=False, indent=2), encoding="utf-8")
         os.replace(temporary, target)
 
     def get(self, run_id: str) -> dict:

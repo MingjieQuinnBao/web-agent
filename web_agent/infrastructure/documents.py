@@ -72,6 +72,12 @@ class DocumentLibrary:
 
     def ingest(self, name: str, data: bytes) -> dict:
         name = Path(name.replace("\\", "/")).name[:160]
+        if not data or len(data)>MAX_DOCUMENT_BYTES:raise UserError('invalidDocumentSize')
+        if Path(name).suffix.lower() in {'.png','.jpg','.jpeg','.webp'}:
+            from .media import MediaStore
+            sha=hashlib.sha256(data).hexdigest()
+            identity='doc_'+hashlib.sha256(Path(name).suffix.lower().encode()+data).hexdigest()
+            with self._lock:return MediaStore(self.root).ingest(identity,name,data,sha)
         text = extract_text(name, data)
         chunks = chunk_text(text)
         if not chunks:
@@ -94,11 +100,18 @@ class DocumentLibrary:
 
     def get(self, source_id: str) -> dict:
         self._validate(source_id)
+        if (self.root/(source_id+'.image.json')).exists():
+            from .media import MediaStore
+            return MediaStore(self.root).get(source_id)
         with self._store() as store:
             return store.document(source_id)
 
     def read(self, source_id: str) -> dict:
         document = self.get(source_id)
+        if document['metadata'].get('kind')=='image':
+            from .media import MediaStore
+            part,_=MediaStore(self.root).content(source_id)
+            return {**document,'image_url':part['image_url']['url']}
         return {**document, "text": (self.root / f"{source_id}.txt").read_text(encoding="utf-8")}
 
     def search(self, query: str, source_ids: list[str], limit: int = 4) -> list[dict]:

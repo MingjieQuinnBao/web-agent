@@ -80,6 +80,11 @@ class ChatService:
                     or len(attached) != len(set(attached))):
                 raise UserError("invalidAttachment")
             source_ids = list(dict.fromkeys(session.document_ids + attached))
+            active_ids=set(attached)
+            for prior in session.turns:active_ids.update(prior.get('document_ids',[]))
+            if not session.turns and original_turn is None:active_ids.update(session.document_ids)
+            image_ids=[identity for identity in source_ids if identity in active_ids and self.documents.get(identity)['metadata'].get('kind')=='image']
+            text_ids=[identity for identity in source_ids if self.documents.get(identity)['metadata'].get('kind')!='image']
             config = GenerationOptions.parse(session.options if options is None else options)
             selected = self.catalog.select(config.model)
             run_id = uuid4().hex
@@ -150,13 +155,22 @@ class ChatService:
                 if selection["id"]:
                     step("loadSkill", skill=selection["id"])
                 try:
-                    if source_ids:
+                    if text_ids:
                         budget = max(2000, self.context_chars - len(prompt) - len(question) - 5000)
-                        evidence, materials = self.materials.prepare(source_ids, config, runner, step, budget)
+                        evidence, materials = self.materials.prepare(text_ids, config, runner, step, budget)
                     record.update(evidence=evidence, materials=materials)
                     step("buildContext")
                     messages = build_messages(prompt, session.turns, question,
                                               evidence, self.context_chars)
+                    if image_ids:
+                        from ..infrastructure.media import MediaStore
+                        parts=[{'type':'text','text':question+'\n参考图片（包含此前上传的图片）：'+', '.join(self.documents.get(i)['name'] for i in image_ids)}]
+                        for identity in image_ids:
+                            token=current_token.get()
+                            if token:token.check()
+                            part,_=MediaStore(self.documents.root).content(identity)
+                            parts.append(part)
+                        messages[-1]['content']=parts
                     if continuation:
                         messages += [{'role':'assistant','content':continuation[-12000:]},{'role':'user','content':'继续完成刚才的回答，从断点接着写，不重复已有内容。'}]
                     record["messages"] = messages
@@ -164,12 +178,12 @@ class ChatService:
                     result = runner.generate(messages, config)
                     if continuation:result = replace(result,text=continuation+result.text)
                 except (ModelError, UserError) as error:
-                    if not source_ids or isinstance(error, UserError) and error.code != "materialReadingFailed":
+                    if image_ids or not text_ids or isinstance(error, UserError) and error.code != "materialReadingFailed":
                         raise
                     # A failed model still leaves the user with inspectable original evidence.
-                    evidence = self.documents.search(question[:1000], source_ids, config.evidence_limit)
+                    evidence = self.documents.search(question[:1000], text_ids, config.evidence_limit)
                     if not evidence:
-                        source = self.documents.read(source_ids[0])
+                        source = self.documents.read(text_ids[0])
                         evidence = [{"label": "S1", "document_id": source["id"], "name": source["name"],
                                      "line_start": 1, "line_end": min(30, len(source["text"].splitlines())),
                                      "sha256": source["sha256"], "text": "\n".join(source["text"].splitlines()[:30])}]
